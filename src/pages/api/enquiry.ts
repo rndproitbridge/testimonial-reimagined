@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { BACKGROUNDS } from "../../data/enquiry";
 
 export const prerender = false;
 
@@ -34,6 +35,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const name = text("name", 100);
   const email = text("email", 160);
   const phone = text("phone", 20);
+  const background = BACKGROUNDS.find((b) => b === data.background) ?? "";
   if (name.length < 2) return reply(422, { field: "name", error: "Please enter your name." });
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply(422, { field: "email", error: "Please enter a valid email." });
   if (phone.replace(/\D/g, "").length < 10) return reply(422, { field: "phone", error: "Please enter a valid 10-digit phone number." });
@@ -50,7 +52,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const sent = await fetch(url, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ name, email, phone, page: "success-stories", submittedAt: new Date().toISOString() }),
+      body: JSON.stringify({ name, email, phone, background, page: "success-stories", submittedAt: new Date().toISOString() }),
       signal: AbortSignal.timeout(10_000),
     });
     if (!sent.ok) throw new Error(`webhook answered ${sent.status}`);

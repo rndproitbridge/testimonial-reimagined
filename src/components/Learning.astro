@@ -1,5 +1,5 @@
 ---
-import john from "../assets/page/ai-coach-john-full.webp";
+import john from "../assets/page/ai-coach-john-standing.webp";
 /* One idea per card. `level` is how far round the ring goes. */
 const STEPS = [
   { tag: "Day 0", title: "Start from zero", facts: ["No IT background needed", "Fits your schedule"], level: 4, now: ["Beginner"] },
@@ -9,7 +9,7 @@ const STEPS = [
 ];
 ---
 <section class="band flat dark" id="learning"><div class="wrap how">
-  <div class="pic"><img src={john.src} alt="" width="1200" height="1314"></div>
+  <div class="pic"><img src={john.src} alt="" width="1000" height="1445"></div>
   <div class="deck" id="deck"><h2 class="sweep">How we turn learners into professionals.</h2>
     {STEPS.map((s, n) => (
       <article class="card" style={`--n:${n}`}><div><p class="tag"><b>0{n + 1}</b>{s.tag}</p><h3>{s.title}</h3><ul class="facts">{s.facts.map((f) => <li>{f}</li>)}</ul></div>

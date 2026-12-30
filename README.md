@@ -35,7 +35,7 @@ and proxy that path to the server without removing it.
 
 | Variable | When | Use |
 | --- | --- | --- |
-| `ENQUIRY_WEBHOOK_URL` | run | Receives each enquiry as JSON. Without it the form tells visitors the request was not sent. |
+| `ENQUIRY_WEBHOOK_URL` | run | Receives each enquiry as JSON: `name`, `email`, `phone`, `background` (may be empty), `page`, `submittedAt`. Without it the form tells visitors the request was not sent. |
 | `TRUST_PROXY` | run | `1` only behind a proxy that sets `X-Real-IP`. The form allows 5 enquiries per address in 10 minutes. |
 | `HOST`, `PORT` | run | Listening address. |
 | `SITE_URL`, `BASE_PATH` | build | Canonical address and path. |

@@ -8,7 +8,7 @@ export function startForm() {
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const v = { name: input("name").value.trim(), email: input("email").value.trim(), phone: input("phone").value.trim(), website: input("website").value };
+    const v = { name: input("name").value.trim(), email: input("email").value.trim(), phone: input("phone").value.trim(), background: input("background").value, website: input("website").value };
     if (v.name.length < 2) return fail("Please enter your name.", "name");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return fail("Please enter a valid email.", "email");
     if (v.phone.replace(/\D/g, "").length < 10) return fail("Please enter a valid 10-digit phone number.", "phone");

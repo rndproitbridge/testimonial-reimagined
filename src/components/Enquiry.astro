@@ -1,16 +1,34 @@
 ---
+import Photo from "./Photo.astro";
+import { FEATURED_PLACEMENTS } from "../data/content";
+import { BACKGROUNDS } from "../data/enquiry";
 const action = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/api/enquiry`;
+/* What the team goes through with someone who enquires. */
+const TOPICS = [
+  { title: "Your starting point", text: "Where you are now and what to learn first.", icon: "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
+  { title: "Your 60-day schedule", text: "Planned around the hours you have each week.", icon: "M5 6h14v14H5zM5 10.5h14M9 3.5V8M15 3.5V8M9.5 15l2 2 3.5-3.5" },
+  { title: "Skills and projects", text: "Python, SQL, ML and Gen AI, with 1:1 mentoring.", icon: "M4 5h16v12H4zM9 21h6M12 17v4M10 9l-2 2 2 2M14 9l2 2-2 2" },
+  { title: "Placement support", text: "Resume, mock interviews and applications.", icon: "M4 8h16v11H4zM9 8V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v2M9.5 13.5l2 2 3.5-3.5" },
+];
 ---
 <section class="band light" id="enquiry"><div class="wrap ask">
-  <div><h2 class="sweep">Know more</h2><p class="lead">Share your details and our team will reach out with program details.</p></div>
+  <div class="ask-t"><p class="from">Know more</p><h2 class="sweep">Let’s plan your move into <span>Data Science.</span></h2><p class="lead">Share your details and our team will reach out with program details.</p></div>
+  <div class="plan"><p class="from">What we’ll go through with you</p><ul class="topics" data-in>{TOPICS.map((t, n) => <li style={`--n:${n}`}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon} /></svg><div><h3>{t.title}</h3><p>{t.text}</p></div></li>)}</ul></div>
+  <div class="proof"><div class="faces" aria-hidden="true">{FEATURED_PLACEMENTS.map((p) => <Photo name={p.name} photo={p.photo} />)}</div>
+    <p><b>2,500+ learners placed</b><span><svg class="i st"><use href="#st"/></svg>4.8 / 5 Google Rating <em>394 reviews</em></span></p></div>
   <form class="form" id="know-more" action={action} method="post" novalidate>
+    <div class="form-h"><h3>Request program details</h3><p>Tell us a little about yourself.</p></div>
+    <div class="form-b">
     <p class="err" id="km-err" role="alert" hidden></p>
     <div class="ok" id="km-ok" role="status" hidden><h3>Thank you! Request received.</h3><p>Our team will contact you shortly.</p><button type="button" class="link" id="km-again">Send another enquiry</button></div>
     <div class="fields" id="km-fields">
-      <div><label for="km-name">Name</label><input id="km-name" name="name" autocomplete="name" placeholder="Your name"></div>
+      <div class="wide"><label for="km-name">Name</label><input id="km-name" name="name" autocomplete="name" placeholder="Your name"></div>
       <div><label for="km-email">Email</label><input id="km-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
       <div><label for="km-phone">Phone</label><input id="km-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number"></div>
-      <button class="btn">Enroll Now <svg class="i"><use href="#ar"/></svg></button>
+      <fieldset class="wide"><legend>Where are you now? <span>(optional)</span></legend><div class="chips">{BACKGROUNDS.map((b) => <label><input type="radio" name="background" value={b}><span>{b}</span></label>)}</div></fieldset>
+      <button class="btn wide">Enroll Now <svg class="i"><use href="#ar"/></svg></button>
+      <p class="note wide">By sending this form you agree to be contacted about our programs. <a href="https://drive.google.com/file/d/1iAlLWAkwA_U_mXkasWY6x7VEdzTW__Pg/view?usp=sharing" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
+    </div>
     </div>
     <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="km-site">Leave this empty</label><input id="km-site" name="website" tabindex="-1" autocomplete="off"></div>
   </form>

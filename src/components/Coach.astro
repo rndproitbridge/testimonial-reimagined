@@ -1,5 +1,5 @@
 ---
-import john from "../assets/page/ai-coach-john-full.webp";
+import john from "../assets/page/ai-coach-john-suit.webp";
 /* Full sentences beside the photo on wide screens, short labels on phones. */
 const FIGURES = [
   { figure: "1M", to: 1000, suffix: "K", text: "People Impacted Through Our Educational Content", short: "People impacted" },
@@ -13,5 +13,5 @@ const FIGURES = [
   <ol class="kpis" data-in>{FIGURES.map((f, n) => (
     <li class="kpi" style={`--n:${n}`}><i aria-hidden="true">0{n + 1}</i><div><b data-to={f.to} data-s={f.suffix}>{f.figure}</b><p><span class="long">{f.text}</span><span class="short">{f.short}</span></p></div></li>
   ))}</ol>
-  <div class="john" data-in><i class="ring" style="--d:0s"></i><i class="ring" style="--d:2s"></i><i class="ring" style="--d:4s"></i><img src={john.src} alt="John, AI Coach at ProITBridge" width="1200" height="1314"></div>
+  <div class="john" data-in><i class="ring" style="--d:0s"></i><i class="ring" style="--d:2s"></i><i class="ring" style="--d:4s"></i><img src={john.src} alt="John, AI Coach at ProITBridge" width="730" height="911"></div>
 </div></section>
