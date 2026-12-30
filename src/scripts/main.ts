@@ -6,7 +6,6 @@ const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySele
 const $$ = (s: string) => [...document.querySelectorAll<HTMLElement>(s)];
 const MOTION = document.documentElement.classList.contains("motion");
 const icon = (id: string) => `<svg class="i"><use href="#${id}"/></svg>`;
-const wide = matchMedia("(min-width:861px)");
 
 /* Menu */
 {
@@ -20,63 +19,63 @@ const wide = matchMedia("(min-width:861px)");
   nav.onclick = (e) => { if ((e.target as Element).closest("a") && nav.classList.contains("open")) burger.click(); };
 }
 
-/* Alumni: one step every two seconds. It waits while someone hovers, holds or tabs into it. */
+/* Alumni: one card every two seconds. It waits while someone hovers, holds, drags or tabs into it. */
 {
   const track = $("#track");
-  const pans = [...track.children] as HTMLElement[], count = pans.length;
-  let current = 0, timer = 0, held = false, seen = false;
+  const cards = [...track.children] as HTMLElement[], count = cards.length;
+  let timer = 0, settle = 0, held = false, touching = false, seen = false, grab: { x: number; left: number } | null = null;
 
-  /* On phones the first two cards repeat at the end, so the last card moves on to the first. */
-  if (MOTION) pans.slice(0, 2).forEach((p) => {
-    const copy = p.cloneNode(true) as HTMLElement;
-    copy.classList.add("clone");
-    copy.classList.remove("on");
+  /* The cards repeat once, so the last card moves on to the first. */
+  if (MOTION) cards.forEach((card) => {
+    const copy = card.cloneNode(true) as HTMLElement;
     copy.inert = true;
     track.append(copy);
   });
-  const all = [...track.children] as HTMLElement[];
-  const left = (i: number) => all[i].offsetLeft - all[0].offsetLeft;
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const at = () => Math.round(track.scrollLeft / step());
+  const go = (to: number) => track.scrollTo({ left: to * step(), behavior: MOTION ? "smooth" : "instant" });
 
   const plan = () => {
     clearTimeout(timer);
-    if (MOTION && seen && !held && !document.hidden) timer = window.setTimeout(() => move(current + 1), 2000);
-  };
-  const mark = (i: number) => {
-    current = i;
-    pans.forEach((p, n) => p.classList.toggle("on", n === i));
-  };
-  const move = (to: number) => {
-    if (wide.matches) mark(to % count);
-    else track.scrollTo({ left: left(Math.min(to, all.length - 1)), behavior: "smooth" });
-    plan();
+    if (MOTION && seen && !held && !document.hidden) timer = window.setTimeout(() => { go(at() + 1); plan(); }, 2000);
   };
   const hold = (on: boolean) => { held = on; plan(); };
 
-  track.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold(true); });
-  track.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hold(false); });
-  track.addEventListener("touchstart", () => hold(true), { passive: true });
-  for (const type of ["touchend", "touchcancel"]) track.addEventListener(type, () => hold(false), { passive: true });
-  track.addEventListener("focusin", (e) => { if ((e.target as Element).matches(":focus-visible")) hold(true); });
-  track.addEventListener("focusout", () => hold(false));
-  track.addEventListener("contextmenu", (e) => { if (!wide.matches) e.preventDefault(); });
-  track.onclick = (e) => {
-    const hit = (e.target as Element).closest(".hit");
-    if (hit) { mark(pans.indexOf(hit.parentElement!)); plan(); }
+  /* Once a swipe or step settles on a repeated card, swap it for the real one. */
+  const soon = () => {
+    clearTimeout(settle);
+    settle = window.setTimeout(() => {
+      if (touching || grab) return;
+      track.classList.remove("drag");
+      if (at() >= count) track.scrollTo({ left: track.scrollLeft - count * step(), behavior: "instant" });
+    }, 140);
   };
+  track.addEventListener("scroll", soon, { passive: true });
 
-  /* Once a swipe or step settles, note the card in view and swap a repeated card for the real one. */
-  let settle = 0;
-  const settled = () => {
-    if (wide.matches || held) return;
-    const at = Math.round(track.scrollLeft / left(1));
-    if (at >= count) track.scrollTo({ left: track.scrollLeft - left(count), behavior: "instant" });
-    mark(at % count);
-  };
-  const soon = () => { clearTimeout(settle); settle = window.setTimeout(settled, 140); };
-  for (const type of ["scroll", "touchend", "touchcancel"]) track.addEventListener(type, soon, { passive: true });
+  track.addEventListener("touchstart", () => { touching = true; hold(true); }, { passive: true });
+  for (const type of ["touchend", "touchcancel"]) track.addEventListener(type, () => { touching = false; hold(false); soon(); }, { passive: true });
+  track.addEventListener("contextmenu", (e) => { if (touching) e.preventDefault(); });
+
+  track.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hold(true); });
+  track.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse" && !grab) hold(false); });
+  track.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button) return;
+    grab = { x: e.clientX, left: track.scrollLeft };
+    track.setPointerCapture(e.pointerId);
+    track.classList.add("drag");
+  });
+  track.addEventListener("pointermove", (e) => { if (grab) track.scrollLeft = grab.left + grab.x - e.clientX; });
+  for (const type of ["pointerup", "pointercancel"] as const) track.addEventListener(type, () => {
+    if (!grab) return;
+    grab = null;
+    go(at());
+    soon();
+    hold(track.matches(":hover"));
+  });
+  track.addEventListener("focusin", () => { if (track.matches(":focus-visible")) hold(true); });
+  track.addEventListener("focusout", () => hold(false));
 
   document.addEventListener("visibilitychange", plan);
-  wide.addEventListener("change", () => { track.scrollLeft = 0; mark(0); plan(); });
   new IntersectionObserver((e) => { seen = e[0].isIntersecting; plan(); }, { threshold: 0.4 }).observe(track);
 }
 
@@ -137,10 +136,10 @@ startForm();
 /* Scroll-triggered motion: headline light, portrait entrance, number count-ups */
 if (MOTION) {
   const count = (el: HTMLElement) => {
-    const end = el.textContent, to = Number(el.dataset.to), places = Number(el.dataset.f || 0), suffix = el.dataset.s || "", t0 = performance.now();
+    const end = el.textContent, to = Number(el.dataset.to), places = Number(el.dataset.f || 0), prefix = el.dataset.p || "", suffix = el.dataset.s || "", t0 = performance.now();
     const step = (t: number) => {
       const p = Math.min(1, Math.max(0, (t - t0) / 1700)), v = to * (1 - (1 - p) ** 4);
-      el.textContent = p < 1 ? (places ? v.toFixed(places) : Math.round(v).toLocaleString("en-IN")) + suffix : end;
+      el.textContent = p < 1 ? prefix + (places ? v.toFixed(places) : Math.round(v).toLocaleString("en-IN")) + suffix : end;
       if (p < 1) requestAnimationFrame(step);
     };
     step(t0);

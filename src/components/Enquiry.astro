@@ -14,7 +14,7 @@ const TOPICS = [
 <section class="band light" id="enquiry"><div class="wrap ask">
   <div class="ask-t"><p class="from">Know more</p><h2 class="sweep">Let’s plan your move into <span>Data Science.</span></h2><p class="lead">Share your details and our team will reach out with program details.</p></div>
   <div class="plan"><p class="from">What we’ll go through with you</p><ul class="topics" data-in>{TOPICS.map((t, n) => <li style={`--n:${n}`}><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d={t.icon} /></svg><div><h3>{t.title}</h3><p>{t.text}</p></div></li>)}</ul></div>
-  <div class="proof"><div class="faces" aria-hidden="true">{FEATURED_PLACEMENTS.map((p) => <Photo name={p.name} photo={p.photo} />)}</div>
+  <div class="proof"><div class="faces" aria-hidden="true">{FEATURED_PLACEMENTS.slice(0, 5).map((p) => <Photo name={p.name} photo={p.photo} />)}</div>
     <p><b>2,500+ learners placed</b><span><svg class="i st"><use href="#st"/></svg>4.8 / 5 Google Rating <em>394 reviews</em></span></p></div>
   <form class="form" id="know-more" action={action} method="post" novalidate>
     <div class="form-h"><h3>Request program details</h3><p>Tell us a little about yourself.</p></div>

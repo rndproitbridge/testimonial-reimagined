@@ -8,4 +8,4 @@ const file = photo && files[`../assets/learners/${photo}`]?.default;
 if (photo && !file) throw new Error(`Learner photo not found: src/assets/learners/${photo}`);
 const initials = name.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 ---
-<div class="ph"><b aria-hidden="true">{initials}</b>{file && <img class="seen" src={file.src} alt={name}>}</div>
+<div class="ph"><b aria-hidden="true">{initials}</b>{file && <img src={file.src} alt={name}>}</div>

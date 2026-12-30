@@ -5,12 +5,18 @@
  */
 interface Story { name: string; before: string; after: string; pay: string; quote: string }
 
-export const FEATURED_PLACEMENTS = [
-  { name: "Prashanth R", before: "IT Manager", role: "Senior Specialist Data Scientist", employer: "LTIMindtree", pay: "₹38 LPA", photo: "prashanth-r.webp" },
-  { name: "Janani Priya", before: "RPA", role: "Regional Managed Services Lead", employer: "ROBOYO", pay: "₹36 LPA", photo: "janani-priya.webp" },
-  { name: "Renuka V", before: "SQL / ODI, Oracle", role: "Technical Lead", employer: "Fujitsu", pay: "₹33 LPA", photo: "renuka-v.webp" },
-  { name: "Ramkumar Ekambaram", before: "Senior Consultant", role: "Tech Lead (UiPath & Agentic Architect)", employer: "Merit Data & Technology Pvt Ltd", pay: "₹25 LPA", photo: "ramkumar-ekambaram.webp" },
-  { name: "Harini", before: "Data Analyst, TCS", role: "ML Engineer", employer: "Kmart", pay: "₹15 LPA", photo: "harini.webp" }
+/** `zoom` enlarges a photo that ends high on the chest, so it fills the card. */
+export const FEATURED_PLACEMENTS: { name: string; employer: string; pay: string; photo: string; zoom?: number }[] = [
+  { name: "Prashanth R", employer: "LTIMindtree", pay: "₹38 LPA", photo: "prashanth-r.webp", zoom: 1.24 },
+  { name: "Janani Priya", employer: "ROBOYO", pay: "₹36 LPA", photo: "janani-priya.webp" },
+  { name: "Renuka V", employer: "Fujitsu", pay: "₹33 LPA", photo: "renuka-v.webp" },
+  { name: "Ramkumar Ekambaram", employer: "Merit Data & Technology Pvt Ltd", pay: "₹25 LPA", photo: "ramkumar-ekambaram.webp", zoom: 1.5 },
+  { name: "Saroon Narayanan", employer: "TekWissen (client: Ford)", pay: "₹16 LPA", photo: "saroon-narayanan.webp", zoom: 1.3 },
+  { name: "Harini", employer: "Kmart", pay: "₹15 LPA", photo: "harini.webp", zoom: 1.35 },
+  { name: "Karthikraj S K", employer: "Nemetschek", pay: "₹13 LPA", photo: "karthikraj-s-k.webp" },
+  { name: "Kavimalar", employer: "iMobility", pay: "₹12 LPA", photo: "kavimalar.webp" },
+  { name: "Dhanraj S", employer: "Axtria", pay: "₹10 LPA", photo: "dhanraj-s.webp" },
+  { name: "Ramalakshmi", employer: "Arcadia", pay: "₹8 LPA", photo: "ramalakshmi.webp", zoom: 1.34 }
 ];
 
 /** Company logos in src/assets/employers, one list per moving row. `dark` puts a white logo on a dark tile. */
