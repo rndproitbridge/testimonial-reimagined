@@ -1,0 +1,15 @@
+---
+import Photo from "./Photo.astro";
+import { FEATURED_PLACEMENTS } from "../data/content";
+---
+<section class="band dark" id="alumni"><div class="wrap">
+  <div class="head"><h2 class="sweep">Top Alumni Placements</h2><p class="lead">Explore verified alumni outcomes, one by one.</p></div>
+  <div class="track" id="track">
+    {FEATURED_PLACEMENTS.map((p, i) => (
+      <article class:list={["pan", { on: i === 0 }]}><Photo name={p.name} photo={p.photo} />
+        <p class="mini">{p.name}<span>{p.pay}</span></p>
+        <div class="info"><h3>{p.name}</h3><ul class="jump"><li>{p.before}</li><li>{p.role}</li></ul><p class="pay"><span>{p.employer}</span><span>{p.pay}</span></p></div>
+        <button class="hit" type="button" aria-label={`Show ${p.name}`}></button></article>
+    ))}
+  </div>
+</div></section>

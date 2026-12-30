@@ -1,0 +1,17 @@
+---
+import john from "../assets/page/ai-coach-john-full.webp";
+/* Full sentences beside the photo on wide screens, short labels on phones. */
+const FIGURES = [
+  { figure: "1M", to: 1000, suffix: "K", text: "People Impacted Through Our Educational Content", short: "People impacted" },
+  { figure: "100K", to: 100, suffix: "K", text: "Learners Engaged Through Guest Lectures", short: "Guest lecture learners" },
+  { figure: "25K+", to: 25, suffix: "K+", text: "Learners Trained Through Our Programs", short: "Learners trained" },
+  { figure: "1K+", to: 1, suffix: "K+", text: "Partner Companies Where Our Learners Are Working", short: "Partner companies" },
+];
+---
+<section class="band light" id="coach"><div class="wrap coach">
+  <div class="coach-t"><p class="from">Hear from your AI coach</p><h2 class="sweep">Your Background Doesn’t Define <span>Your Future.</span></h2></div>
+  <ol class="kpis" data-in>{FIGURES.map((f, n) => (
+    <li class="kpi" style={`--n:${n}`}><i aria-hidden="true">0{n + 1}</i><div><b data-to={f.to} data-s={f.suffix}>{f.figure}</b><p><span class="long">{f.text}</span><span class="short">{f.short}</span></p></div></li>
+  ))}</ol>
+  <div class="john" data-in><i class="ring" style="--d:0s"></i><i class="ring" style="--d:2s"></i><i class="ring" style="--d:4s"></i><img src={john.src} alt="John, AI Coach at ProITBridge" width="1200" height="1314"></div>
+</div></section>

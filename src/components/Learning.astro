@@ -1,0 +1,28 @@
+---
+import john from "../assets/page/ai-coach-john-full.webp";
+/* One idea per card. `level` is how far round the ring goes. */
+const STEPS = [
+  { tag: "Day 0", title: "Start from zero", facts: ["No IT background needed", "Fits your schedule"], level: 4, now: ["Beginner"] },
+  { tag: "Learn", title: "1:1 with a mentor", facts: ["Python", "SQL", "ML", "Gen AI", "Tamil support"], level: 38, now: ["Learner"] },
+  { tag: "Build", title: "Real projects", facts: ["Client projects", "Proofs of concept"], level: 72, now: ["Builder"] },
+  { tag: "Day 60", title: "Job-ready", facts: ["Resume", "Mock interviews", "Applications"], level: 100, now: ["Data Scientist", "ML Engineer", "Data Analyst", "AI Engineer"] },
+];
+---
+<section class="band flat dark" id="learning"><div class="wrap how">
+  <div class="pic"><img src={john.src} alt="" width="1200" height="1314"></div>
+  <div class="deck" id="deck"><h2 class="sweep">How we turn learners into professionals.</h2>
+    {STEPS.map((s, n) => (
+      <article class="card" style={`--n:${n}`}><div><p class="tag"><b>0{n + 1}</b>{s.tag}</p><h3>{s.title}</h3><ul class="facts">{s.facts.map((f) => <li>{f}</li>)}</ul></div>
+        <div class="stage" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle class="rail" cx="60" cy="60" r="52" /><circle class="fill" cx="60" cy="60" r="52" pathLength="100" style={`--w:${100 - s.level}`} />
+            <g class="art">
+              {n === 0 && <Fragment><circle cx="60" cy="49" r="11" /><path d="M39 84c0-12 9-19 21-19s21 7 21 19" /></Fragment>}
+              {n === 1 && <Fragment><path d="M34 42h34a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H48l-9 8v-8h-5a5 5 0 0 1-5-5V47a5 5 0 0 1 5-5z" /><path d="M81 56h5a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5h-4v7l-8-7H61a5 5 0 0 1-5-5" /></Fragment>}
+              {n === 2 && <Fragment><rect x="32" y="38" width="56" height="44" rx="6" /><path d="M32 49h56M50 59l-6 6 6 6M70 59l6 6-6 6M63 57l-6 16" /></Fragment>}
+              {n === 3 && <Fragment><rect x="32" y="46" width="56" height="38" rx="6" /><path d="M50 46v-5a5 5 0 0 1 5-5h10a5 5 0 0 1 5 5v5M50 65l7 7 13-13" /></Fragment>}
+            </g></svg>
+          <p class:list={{ roles: s.now.length > 1 }}>{s.now.map((r, i) => <span style={`--i:${i}`}>{r}</span>)}</p>
+        </div></article>
+    ))}
+  </div>
+</div></section>

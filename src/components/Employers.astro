@@ -1,0 +1,19 @@
+---
+import type { ImageMetadata } from "astro";
+import { EMPLOYER_ROWS } from "../data/content";
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/employers/*.{webp,png,svg}", { eager: true });
+const logo = (file: string) => {
+  const found = files[`../assets/employers/${file}`]?.default;
+  if (!found) throw new Error(`Company logo not found: src/assets/employers/${file}`);
+  return found.src;
+};
+/* Each row holds its logos twice, so the loop has no visible join. */
+---
+<section class="band plum dark" id="employers">
+  <div class="wrap"><h2 class="sweep">Leading Companies Where Our Learners Work</h2><p class="lead">Alumni building data and AI systems across global enterprises and product teams.</p></div>
+  <div class="belts">{EMPLOYER_ROWS.map((row, n) => (
+    <div class="belt to-right" style={`--t:${[64, 78, 70][n % 3]}s`}><div class="run">
+      {[false, true].map((copy) => <ul aria-hidden={copy ? "true" : undefined}>{row.map((c) => <li class:list={["logo-tile", { deep: c.dark }]}><img src={logo(c.logo)} alt={copy ? "" : c.name}></li>)}</ul>)}
+    </div></div>
+  ))}</div>
+</section>

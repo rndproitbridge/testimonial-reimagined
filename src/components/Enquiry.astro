@@ -1,0 +1,17 @@
+---
+const action = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/api/enquiry`;
+---
+<section class="band light" id="enquiry"><div class="wrap ask">
+  <div><h2 class="sweep">Know more</h2><p class="lead">Share your details and our team will reach out with program details.</p></div>
+  <form class="form" id="know-more" action={action} method="post" novalidate>
+    <p class="err" id="km-err" role="alert" hidden></p>
+    <div class="ok" id="km-ok" role="status" hidden><h3>Thank you! Request received.</h3><p>Our team will contact you shortly.</p><button type="button" class="link" id="km-again">Send another enquiry</button></div>
+    <div class="fields" id="km-fields">
+      <div><label for="km-name">Name</label><input id="km-name" name="name" autocomplete="name" placeholder="Your name"></div>
+      <div><label for="km-email">Email</label><input id="km-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div><label for="km-phone">Phone</label><input id="km-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number"></div>
+      <button class="btn">Enroll Now <svg class="i"><use href="#ar"/></svg></button>
+    </div>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="km-site">Leave this empty</label><input id="km-site" name="website" tabindex="-1" autocomplete="off"></div>
+  </form>
+</div></section>

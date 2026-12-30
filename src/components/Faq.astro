@@ -1,0 +1,6 @@
+---
+import { FAQS } from "../data/content";
+---
+<section class="band light" id="faq"><div class="wrap faq"><h2 class="sweep">Questions learners ask us</h2><ul id="qs">
+  {FAQS.map((f, i) => <li><button type="button" aria-expanded="false" aria-controls={`q${i}`}>{f.q}<svg class="i plus"><use href="#pl" /></svg></button><div class="fold" id={`q${i}`}><div><p>{f.a}</p></div></div></li>)}
+</ul></div></section>

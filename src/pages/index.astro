@@ -1,0 +1,64 @@
+---
+import "@fontsource/dm-sans/latin-400.css";
+import "@fontsource/dm-sans/latin-600.css";
+import "@fontsource/dm-sans/latin-700.css";
+import "@fontsource/plus-jakarta-sans/latin-400.css";
+import "@fontsource/plus-jakarta-sans/latin-500.css";
+import "@fontsource/plus-jakarta-sans/latin-600.css";
+import "@fontsource/plus-jakarta-sans/latin-700.css";
+import "@fontsource/plus-jakarta-sans/latin-800.css";
+import "@fontsource/plus-jakarta-sans/latin-ext-400.css";
+import "@fontsource/plus-jakarta-sans/latin-ext-600.css";
+import "@fontsource/plus-jakarta-sans/latin-ext-700.css";
+import "@fontsource/plus-jakarta-sans/latin-ext-800.css";
+import "../styles/page.css";
+import Sprite from "../components/Sprite.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Coach from "../components/Coach.astro";
+import Alumni from "../components/Alumni.astro";
+import Employers from "../components/Employers.astro";
+import ProgramFit from "../components/ProgramFit.astro";
+import Learning from "../components/Learning.astro";
+import Enquiry from "../components/Enquiry.astro";
+import Reviews from "../components/Reviews.astro";
+import Faq from "../components/Faq.astro";
+import Footer from "../components/Footer.astro";
+import logo from "../assets/page/proitbridge-logo.png";
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Success Stories | ProITBridge</title>
+<meta name="description" content="2,500+ learners placed. See how freshers, working professionals and career switchers built careers in Data Science and AI with ProITBridge.">
+<link rel="icon" type="image/png" href={logo.src}>
+<link rel="canonical" href={new URL(import.meta.env.BASE_URL, Astro.site)}>
+<script is:inline>
+// Motion is skipped for people whose device asks for less of it, and undone if a script fails.
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
+  document.documentElement.classList.add("motion");
+  setTimeout(() => window.motionReady || document.documentElement.classList.remove("motion"), 4000);
+}
+</script>
+</head>
+<body>
+<Sprite />
+<a class="skip" href="#main">Skip to content</a>
+<Header />
+<main id="main">
+<Hero />
+<Coach />
+<Alumni />
+<Employers />
+<ProgramFit />
+<Learning />
+<Enquiry />
+<Reviews />
+<Faq />
+</main>
+<Footer />
+<script>import "../scripts/main";</script>
+</body>
+</html>

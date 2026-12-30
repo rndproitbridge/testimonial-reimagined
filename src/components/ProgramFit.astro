@@ -1,0 +1,22 @@
+---
+import { PROGRAM_FIT_CATEGORIES } from "../data/content";
+/** "Data Scientist · Axtria" -> role and company */
+const split = (after: string) => { const [role, ...company] = after.split(" · "); return { role, company: company.join(" · ") }; };
+---
+<section class="band light" id="program-fit"><div class="wrap">
+  <h2 class="sweep">Is This Program Right for You?</h2><p class="lead">Choose your background to see where learners like you are now.</p>
+  <div class="fit" id="fit">
+    {PROGRAM_FIT_CATEGORIES.map((c) => (
+      <div class="fit-i"><h3><button class="fit-b" type="button" aria-controls={`fp-${c.id}`} aria-expanded="false"><span><strong>{c.title}</strong><small>{c.subtitle}</small></span><svg class="i plus"><use href="#pl" /></svg></button></h3>
+        <div class="fold" id={`fp-${c.id}`}><div><div class="tales">
+          {c.stories.map((s, n) => { const now = split(s.after); return (
+            <article class="tale" style={`--n:${n}`}>
+              <header><svg class="climb" viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 84C70 82 92 60 140 56S214 40 236 24 278 8 300 4" /></svg><h4>{s.name}</h4><p class="gain">{s.pay}</p></header>
+              <ol class="path"><li><small>Before</small>{s.before}</li><li><small>Now</small><b>{now.role}</b>{now.company && <em>{now.company}</em>}</li></ol>
+              <blockquote>“{s.quote}”</blockquote>
+            </article>
+          ); })}
+        </div></div></div></div>
+    ))}
+  </div>
+</div></section>

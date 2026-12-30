@@ -1,0 +1,15 @@
+---
+import { REVIEW_ROWS } from "../data/content";
+---
+<section class="band dark" id="reviews">
+  <div class="wrap rev"><div><h2 class="sweep">What learners say about us.</h2><p class="lead">Real feedback from learners about their classes, mentorship, and learning experiences at ProITbridge.</p></div>
+    <div><div class="score"><div><b data-to="4.8" data-f="1">4.8</b><span>Average rating</span></div><div><b data-to="394">394</b><span>Google reviews as of 16 November 2026</span></div></div>
+    <a class="link" href="https://www.google.com/maps/place/?q=place_id:ChIJW9EuEGAVrjsR6P0yxKZMMu8" target="_blank" rel="noopener noreferrer">View on Google <svg class="i"><use href="#ex"/></svg></a></div></div>
+  <div class="belts">{REVIEW_ROWS.map((row, n) => (
+    <div class:list={["belt", { "to-right": n % 2 }]} style={`--t:${n % 2 ? 125 : 110}s`}><div class="run">
+      {[false, true].map((copy) => <ul aria-hidden={copy ? "true" : undefined}>{row.map((r) => (
+        <li class="rv"><h3>{r.author}</h3><div class="stars" role="img" aria-label="5 out of 5 stars">{Array.from({ length: 5 }, () => <svg viewBox="0 0 24 24"><use href="#st" /></svg>)}</div><p>{r.text}</p><small>Google review</small></li>
+      ))}</ul>)}
+    </div></div>
+  ))}</div>
+</section>
